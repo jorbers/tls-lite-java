@@ -1,0 +1,19 @@
+# Java Compiled Output
+out/
+
+# IDE and macOS
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# PKI Artifacts (Exclude CA private key and generation artifacts)
+certs/CAprivateKey.pem
+certs/*Private.key
+certs/*.csr
+certs/index.txt*
+certs/serial*
+certs/config.cnf
+
+keystores/
+newcerts/
