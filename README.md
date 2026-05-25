@@ -35,6 +35,8 @@ keystores/                   JKS truststore and PKCS12 keystore
 | **Record Protection** | AES-128-CBC with Encrypt-then-MAC (HMAC-SHA256) | `AESUtils.java`, `HMACUtils.java` |
 | **Handshake Management** | Transcript tracking, serialized object I/O | `HandshakeUtils.java` |
 
+![Architecture layers](docs/assets/architecture-layers.svg)
+
 ---
 
 ## Cryptographic Primitives
@@ -77,6 +79,9 @@ make server
 make client
 ```
 
+![TLSlite running — server and client handshake](docs/assets/terminal-output.png)
+
+
 The server listens on `localhost:5679`. The client connects, performs the handshake, and both sides exchange one encrypted message each.
 
 ### Clean
@@ -90,6 +95,8 @@ make clean
 ## Protocol Overview
 
 The handshake follows a 12-step sequence modeled after TLS 1.2 DHE-RSA, simplified to a linear flow without cipher suite negotiation or session resumption.
+
+![Handshake sequence](docs/assets/handshake-sequence.svg)
 
 | Step | Direction | Data | Purpose |
 |---|---|---|---|
